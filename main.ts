@@ -15,7 +15,7 @@
 //     and a 20 bps pullback from the peak buys it back. This locks in gains and adds
 //     trades during slow grinds, when the core would otherwise sit still.
 //   - Scalp: a $200 overlay that buys a 5-bar jump of +10 bps or a 5-bar dip of -15 bps
-//     and exits at +60 / -80 bps, on a 30 bps reversal, or after 30 bars. It is the
+//     and exits at +60 / -75 bps, on a 30 bps reversal, or after 30 bars. It is the
 //     trade-count engine; its size is small so its round-trip cost stays near the floor.
 //   - Pace control: the bot counts its own filled orders. If it falls 4 or more trades
 //     behind the pace needed for 20 trades in 240 bars, the scalp thresholds tighten
@@ -47,7 +47,7 @@ const SCALP_SIZE = 200; // USDC
 const SCALP_THR_BPS = 10; // 5-bar jump that starts a long scalp
 const SCALP_DIP_BPS = 15; // 5-bar dip that starts a dip scalp
 const SCALP_TP_BPS = 60;
-const SCALP_STOP_BPS = 80;
+const SCALP_STOP_BPS = 75;
 const SCALP_REV_BPS = 30; // 5-bar reversal that ends a scalp
 const SCALP_MAX_HOLD = 30; // bars
 // Pace control: stay on track for 20 trades per 240 bars.
